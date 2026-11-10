@@ -92,6 +92,7 @@ void main() {
       Routes.complaintInfo('order'),
       Routes.upcomingDeliveries,
       Routes.requestDelivery,
+      Routes.factoryPickup,
       for (final kind in OfferKind.values) Routes.offersOf(kind.name),
       for (final section in InvoiceSection.values) Routes.invoicesOf(section.name),
       for (final field in ProfileField.values) Routes.profileField(field.name),
@@ -137,6 +138,7 @@ void main() {
       Routes.standingOrderForm,
       Routes.businessProfile,
       Routes.changePassword,
+      Routes.factoryPickup,
     ];
     final missing = <String>[];
     for (final screen in forms) {

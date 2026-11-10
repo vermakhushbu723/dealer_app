@@ -145,6 +145,7 @@ final _sections = <_MenuSection>[
       _MenuItem('Upcoming deliveries', route: Routes.upcomingDeliveries),
       _MenuItem('Delivery calendar', route: Routes.deliverySchedule),
       _MenuItem('Request delivery', route: Routes.requestDelivery),
+      _MenuItem('Factory pickup', route: Routes.factoryPickup),
     ],
   ),
   _MenuSection(

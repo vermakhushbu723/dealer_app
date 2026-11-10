@@ -38,6 +38,7 @@ abstract final class Routes {
   static const documents = '/documents';
   static const upcomingDeliveries = '/upcoming-deliveries';
   static const requestDelivery = '/request-delivery';
+  static const factoryPickup = '/factory-pickup';
   static const receipts = '/receipts';
   static const settings = '/settings';
   static const manageAccount = '/manage-account';

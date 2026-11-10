@@ -79,6 +79,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               icon: const Icon(Icons.add_shopping_cart),
               label: const Text('Place a new order'),
             ),
+            const SizedBox(height: 8),
+            // Collect at the factory with their own vehicle: date, time slot and quantity are on the next page.
+            OutlinedButton.icon(
+              onPressed: () => context.push(Routes.factoryPickup),
+              icon: const Icon(Icons.factory_outlined),
+              label: const Text('Factory pickup'),
+            ),
             if (lastDelivered != null) ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
@@ -116,6 +123,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 _QuickAction(Icons.location_on_outlined, 'Track delivery', Routes.trackDelivery),
                 _QuickAction(Icons.price_change_outlined, 'Price list', Routes.priceList),
                 _QuickAction(Icons.calendar_month_outlined, 'Delivery schedule', Routes.deliverySchedule),
+                _QuickAction(Icons.factory_outlined, 'Factory pickup', Routes.factoryPickup),
                 _QuickAction(Icons.report_gmailerrorred_outlined, 'Complaints', Routes.complaints),
                 _QuickAction(Icons.description_outlined, 'GST bills', Routes.invoices),
                 _QuickAction(Icons.account_balance_wallet_outlined, 'Ledger', Routes.ledger),

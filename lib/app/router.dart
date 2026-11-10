@@ -14,6 +14,7 @@ import '../features/catalog/presentation/catalog_screens.dart';
 import '../features/complaints/domain/complaint.dart';
 import '../features/complaints/presentation/complaint_screens.dart';
 import '../features/delivery_schedule/presentation/delivery_schedule_screen.dart';
+import '../features/factory_pickup/presentation/factory_pickup_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/ice_boxes/presentation/ice_boxes_screen.dart';
 import '../features/notifications/domain/notification.dart';
@@ -132,6 +133,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       _page(Routes.standingOrders, (_) => const StandingOrdersScreen()),
       _page(Routes.standingOrderForm, (state) => StandingOrderFormScreen(order: state.extra as StandingOrder?)),
       _page(Routes.deliverySchedule, (_) => const DeliveryScheduleScreen()),
+      _page(Routes.factoryPickup, (_) => const FactoryPickupScreen()),
       _page(Routes.ledger, (_) => const LedgerScreen()),
       _page(Routes.invoices, (_) => const InvoicesScreen()),
       _page(Routes.paymentHistory, (_) => const PaymentHistoryScreen()),
