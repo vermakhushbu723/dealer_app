@@ -9,7 +9,6 @@ import '../../../core/utils/contact_launcher.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../auth/presentation/auth_providers.dart';
-import '../../cart/domain/delivery_slots.dart';
 import '../../catalog/domain/product.dart';
 import '../../catalog/presentation/catalog_providers.dart';
 import '../data/api_factory_pickup_repository.dart';
@@ -44,7 +43,7 @@ class FactoryPickupScreen extends ConsumerWidget {
         child: ListView(
           padding: AppSpacing.page,
           children: [
-            const NoticeBanner('Collect ice from our factory with your own vehicle. Choose the date, time slot and quantity, and we will keep it ready.'),
+            const NoticeBanner('Our factory is open 24 hours. Collect ice with your own vehicle: choose the date, time slot and quantity, and we will keep it ready.'),
             const SizedBox(height: 12),
             switch ((factories, products)) {
               (AsyncData(value: final f), AsyncData(value: final p)) when f.isEmpty || p.isEmpty =>
@@ -83,7 +82,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
   final _notes = TextEditingController();
   late String _factoryId = widget.factories.first.id;
   String? _productId;
-  late DateTime _date = firstDeliveryDate(DateTime.now());
+  late DateTime _date = firstPickupDate(DateTime.now());
   String? _slot;
   bool _saving = false;
 
@@ -100,7 +99,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
-    final picked = await showDatePicker(context: context, initialDate: _date, firstDate: firstDeliveryDate(now), lastDate: now.add(const Duration(days: 30)));
+    final picked = await showDatePicker(context: context, initialDate: _date, firstDate: firstPickupDate(now), lastDate: now.add(const Duration(days: 30)));
     if (picked != null) {
       setState(() {
         _date = picked;
@@ -146,7 +145,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
 
   @override
   Widget build(BuildContext context) {
-    final slots = availableSlots(_date, DateTime.now());
+    final slots = availablePickupSlots(_date, DateTime.now());
     final factory = _factory;
     final product = _product;
     return Form(
@@ -227,7 +226,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
               ],
             ),
           ),
-          const SectionTitle('Time slot'),
+          const SectionTitle('Pickup time slot (open 24 hours)'),
           if (slots.isEmpty)
             const NoticeBanner('No more slots today. Please choose another day.')
           else

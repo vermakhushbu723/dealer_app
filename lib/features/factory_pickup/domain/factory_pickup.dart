@@ -128,6 +128,33 @@ class PickupBooking {
   };
 }
 
+/// The factories run round the clock, so a pickup can be booked in any of these: (label, start hour, end hour).
+/// The same list is on the server.
+const pickupSlots = [
+  ('12 AM - 3 AM', 0, 3),
+  ('3 AM - 6 AM', 3, 6),
+  ('6 AM - 9 AM', 6, 9),
+  ('9 AM - 12 PM', 9, 12),
+  ('12 PM - 3 PM', 12, 15),
+  ('3 PM - 6 PM', 15, 18),
+  ('6 PM - 9 PM', 18, 21),
+  ('9 PM - 12 AM', 21, 24),
+];
+
+bool _sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+/// Today's slot stays bookable until an hour before it ends; other days have every slot.
+List<String> availablePickupSlots(DateTime date, DateTime now) => [
+  for (final (label, _, end) in pickupSlots)
+    if (!_sameDay(date, now) || end - (now.hour + now.minute / 60) >= 1) label,
+];
+
+/// Today, unless today's last slot is already over.
+DateTime firstPickupDate(DateTime now) {
+  final today = DateTime(now.year, now.month, now.day);
+  return availablePickupSlots(today, now).isEmpty ? today.add(const Duration(days: 1)) : today;
+}
+
 abstract interface class FactoryPickupRepository {
   Future<List<PickupFactory>> factories();
 
