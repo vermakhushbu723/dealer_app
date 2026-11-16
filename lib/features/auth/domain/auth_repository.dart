@@ -4,7 +4,8 @@ abstract interface class AuthRepository {
   /// The signed-in dealer, or null when signed out.
   Future<Dealer?> currentDealer();
 
-  Future<void> sendOtp(String phone);
+  /// Sends a new random OTP. Gives the code back while it is shown in the app instead of by SMS.
+  Future<String?> sendOtp(String phone);
 
   /// Signs in, creating an account the first time a number is seen.
   Future<Dealer> verifyOtp(String phone, String otp);

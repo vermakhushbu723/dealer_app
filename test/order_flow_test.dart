@@ -36,7 +36,8 @@ Future<void> _tapText(WidgetTester tester, String text) async {
 Future<void> _signIn(WidgetTester tester, String phone) async {
   await tester.enterText(find.byType(TextFormField), phone);
   await _tapText(tester, 'Send OTP');
-  await tester.enterText(find.byType(TextField), '123456');
+  expect(find.byKey(const ValueKey('otp-message')), findsOneWidget, reason: 'the random OTP shows at the top');
+  await _tapText(tester, 'Use');
   await _tapText(tester, 'Verify and continue');
 }
 

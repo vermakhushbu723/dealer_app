@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
@@ -11,8 +12,6 @@ import '../domain/dealer.dart';
 const demoPhone = '9876543210';
 const demoDealerId = 'D-$demoPhone';
 
-/// Every number signs in with this code until a real SMS provider is connected.
-const demoOtp = '123456';
 
 /// Password of the demo account.
 const demoPassword = 'Demo@1234';
@@ -57,13 +56,20 @@ class FakeAuthRepository implements AuthRepository {
     return dealer;
   }
 
+  /// The last code sent to each number. A new random one every time, like the server.
+  static final _sentCodes = <String, String>{};
+
   @override
-  Future<void> sendOtp(String phone) => fakeLatency();
+  Future<String?> sendOtp(String phone) async {
+    await fakeLatency();
+    return _sentCodes[phone] = (Random.secure().nextInt(900000) + 100000).toString();
+  }
 
   @override
   Future<Dealer> verifyOtp(String phone, String otp) async {
     await fakeLatency();
-    if (otp != demoOtp) throw const AppException('Incorrect OTP. Please try again.');
+    if (_sentCodes[phone] == null || otp != _sentCodes[phone]) throw const AppException('Incorrect OTP. Please try again.');
+    _sentCodes.remove(phone);
     final dealer = _load(phone) ?? (phone == demoPhone ? _demoDealer() : Dealer(id: 'D-$phone', phone: phone));
     _save(dealer);
     await _startSession(phone);

@@ -177,8 +177,8 @@ void main() {
 
   test('a new dealer registers and gets approved', () async {
     final auth = ApiAuthRepository(api);
-    await auth.sendOtp('9812400001');
-    final fresh = await auth.verifyOtp('9812400001', '123456');
+    final code = await auth.sendOtp('9812400001');
+    final fresh = await auth.verifyOtp('9812400001', code!);
     expect(fresh.kycStatus, KycStatus.notSubmitted);
     expect(await auth.hasPassword(), isFalse);
     await auth.changePassword(current: '', next: 'Dealer@123');

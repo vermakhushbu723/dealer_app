@@ -38,7 +38,10 @@ void main() {
 
     await settle();
     // Not awaited: its delay only passes while the test pumps frames.
-    unawaited(container.read(authControllerProvider.notifier).verifyOtp('9876543210', '123456'));
+    unawaited(() async {
+      final code = await container.read(authRepositoryProvider).sendOtp('9876543210');
+      await container.read(authControllerProvider.notifier).verifyOtp('9876543210', code!);
+    }());
     await settle();
 
     final router = container.read(routerProvider);
@@ -127,7 +130,10 @@ void main() {
     }
 
     await settle();
-    unawaited(container.read(authControllerProvider.notifier).verifyOtp('9876543210', '123456'));
+    unawaited(() async {
+      final code = await container.read(authRepositoryProvider).sendOtp('9876543210');
+      await container.read(authControllerProvider.notifier).verifyOtp('9876543210', code!);
+    }());
     await settle();
 
     final router = container.read(routerProvider);
@@ -171,7 +177,10 @@ void main() {
     }
 
     await settle();
-    unawaited(container.read(authControllerProvider.notifier).verifyOtp('9876543210', '123456'));
+    unawaited(() async {
+      final code = await container.read(authRepositoryProvider).sendOtp('9876543210');
+      await container.read(authControllerProvider.notifier).verifyOtp('9876543210', code!);
+    }());
     await settle();
     container.read(routerProvider).go(Routes.menu);
     await settle();
