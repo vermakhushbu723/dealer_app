@@ -1,7 +1,7 @@
 name: dealer_app
-description: "A new Flutter project."
+description: "ICECLUB app for dealers ordering ice in bulk."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.12.0
